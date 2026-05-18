@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #210b2c;
+  --color-secondary: #bc96e6;
+  --color-tertiary: #ffd166;
+  --color-surface: #f6f0fc;
+  --color-surface-soft: #efe2fb;
+  --color-surface-warm: #fff3d1;
+  --color-plum: #351845;
+
+  --font-sans: "Montserrat", sans-serif;
+  --font-display: "Cormorant Garamond", serif;
+
+  --animate-marquee: marquee 26s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
