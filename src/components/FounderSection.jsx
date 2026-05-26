@@ -2,16 +2,16 @@ import { founderImage } from "../data/siteData";
 
 function FounderSection() {
   return (
-    <section className="grid lg:grid-cols-2">
-      <div className="bg-secondary/55">
+    <section className="section-shell grid lg:grid-cols-2">
+      <div className="bg-secondary/55 fade-up">
         <img
           alt="Meet the Venusa founder"
-          className="h-full min-h-[22rem] w-full object-cover"
+          className="h-full min-h-[22rem] w-full object-cover image-zoom"
           src={founderImage}
         />
       </div>
       <div className="bg-surface-warm px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
-        <div className="mx-auto max-w-2xl space-y-5">
+        <div className="mx-auto max-w-2xl space-y-5 fade-up delay-1">
           <h2 className="font-display text-5xl font-semibold italic text-primary">
             Meet Our Founder
           </h2>

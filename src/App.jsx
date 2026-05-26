@@ -20,7 +20,7 @@ function HomePage() {
 
 function App() {
   return (
-    <div className="min-h-screen bg-surface font-sans text-primary">
+    <div className="min-h-screen bg-surface font-sans text-primary fade-in">
       <Header />
       <main>
         <Routes>

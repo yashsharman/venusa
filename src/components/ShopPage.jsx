@@ -3,9 +3,10 @@ import ProductCard from "./ProductCard";
 
 function ShopPage() {
   return (
-    <section className="bg-surface px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+    <section className="section-shell bg-surface px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+      <div className="drift absolute left-6 top-10 h-24 w-24 rounded-full bg-secondary/12 blur-3xl" />
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 max-w-3xl space-y-4">
+        <div className="mb-10 max-w-3xl space-y-4 fade-up">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-plum">
             Venusa Shop
           </p>

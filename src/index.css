@@ -13,6 +13,9 @@
   --font-display: "Cormorant Garamond", serif;
 
   --animate-marquee: marquee 26s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-glow: glow 9s ease-in-out infinite;
+  --animate-drift: drift 18s linear infinite;
 }
 
 @keyframes marquee {
@@ -22,5 +25,177 @@
 
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(18px, -12px, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(188, 150, 230, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(255, 209, 102, 0.16), transparent 30%),
+    #f6f0fc;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fade-in 1s ease forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.delay-3 {
+  animation-delay: 0.3s;
+}
+
+.delay-4 {
+  animation-delay: 0.4s;
+}
+
+.soft-float {
+  animation: var(--animate-float);
+}
+
+.glow-orb {
+  animation: var(--animate-glow);
+}
+
+.drift {
+  animation: var(--animate-drift);
+}
+
+.section-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-shell::before {
+  content: "";
+  position: absolute;
+  inset: auto auto -4rem -4rem;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 209, 102, 0.22), transparent 68%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.interactive-lift {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.interactive-lift:hover {
+  transform: translateY(-3px);
+}
+
+.interactive-card {
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 40px rgba(33, 11, 44, 0.12);
+}
+
+.image-zoom {
+  transition: transform 500ms ease;
+}
+
+.interactive-card:hover .image-zoom {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fade-up,
+  .fade-in {
+    opacity: 1;
   }
 }
